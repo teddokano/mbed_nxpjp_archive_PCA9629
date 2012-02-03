@@ -156,12 +156,18 @@ public:
         char    I2C_address = PCA9629_DEFAULT_ADDR
     );
 
-    /**
+    /** Initialize all registers
      *
-     *
+     *  The initializing values are defined in the function
      */
     void init_registers( void );
 
+    /** Initialize all registers
+     *
+     *  The initializing values are defined in the function
+     */
+    void set_all_registers( char *a, char size );
+    
     /** Write 1 byte data into a register
      *
      *  Setting 8 bits data into a register
@@ -198,6 +204,16 @@ public:
      */
     short read( Register16bits register_name );
 
+    /** Motor start
+     *
+     *  Start command
+     *  This function starts motor operation with hard-stop flag and rotation+step enabled, no repeat will be performed
+     *  If custom start is required, use "write( PCA9629::MCNTL, 0xXX  )" to control each bits. 
+     *
+     *  @param dir rotate direction ("CW" or "CCW")
+     */
+    void start( Direction dir );
+    
     /** Motor stop
      *
      *  Stop command
